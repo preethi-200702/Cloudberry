@@ -1,19 +1,47 @@
-import { Sparkles } from 'lucide-react';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { AuthProvider } from './context/AuthContext.jsx';
+import { ThemeProvider } from './context/ThemeContext.jsx';
+import MainLayout from './layouts/MainLayout.jsx';
+import ProtectedRoute from './components/ProtectedRoute.jsx';
+import LoginPage from './pages/LoginPage.jsx';
+import RegisterPage from './pages/RegisterPage.jsx';
+import ExplorePage from './pages/ExplorePage.jsx';
+import BlogDetailsPage from './pages/BlogDetailsPage.jsx';
+import AuthorProfilePage from './pages/AuthorProfilePage.jsx';
+import DashboardPage from './pages/DashboardPage.jsx';
+import WriteBlogPage from './pages/WriteBlogPage.jsx';
+import EditBlogPage from './pages/EditBlogPage.jsx';
+import ProfilePage from './pages/ProfilePage.jsx';
+import NotFoundPage from './pages/NotFoundPage.jsx';
 
-function App() {
+export default function App() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-pink-50 via-purple-50 to-sky-50 p-6">
-      <div className="max-w-md w-full rounded-3xl bg-white/90 p-8 text-center shadow-lg border border-pink-100">
-        <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-pink-100 text-pink-600">
-          <Sparkles className="h-7 w-7" />
-        </div>
-        <h1 className="text-2xl font-bold text-slate-800">Cloudberry</h1>
-        <p className="mt-2 text-sm text-slate-600">
-          Initial frontend setup is ready with React, Vite, Tailwind CSS, and Lucide icons.
-        </p>
-      </div>
-    </div>
+    <BrowserRouter>
+      <AuthProvider>
+        <ThemeProvider>
+          <Routes>
+            <Route element={<MainLayout />}>
+              {/* Public Routes */}
+              <Route path="/" element={<ExplorePage />} />
+              <Route path="/login" element={<LoginPage />} />
+              <Route path="/register" element={<RegisterPage />} />
+              <Route path="/blog/:id" element={<BlogDetailsPage />} />
+              <Route path="/author/:id" element={<AuthorProfilePage />} />
+
+              {/* Protected Routes */}
+              <Route element={<ProtectedRoute />}>
+                <Route path="/dashboard" element={<DashboardPage />} />
+                <Route path="/write" element={<WriteBlogPage />} />
+                <Route path="/edit/:id" element={<EditBlogPage />} />
+                <Route path="/profile" element={<ProfilePage />} />
+              </Route>
+
+              {/* 404 Fallback */}
+              <Route path="*" element={<NotFoundPage />} />
+            </Route>
+          </Routes>
+        </ThemeProvider>
+      </AuthProvider>
+    </BrowserRouter>
   );
 }
-
-export default App;
